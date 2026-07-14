@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fida Binth Iqbal — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0D0D0D;
+    --white: #FAFAF8;
+    --gray-1: #F2F0EC;
+    --gray-2: #E2E0DA;
+    --gray-3: #A8A6A0;
+    --gray-4: #6B6A66;
+    --gray-5: #3A3937;
+    --accent: #1A56DB;
+    --accent-light: #EBF0FD;
+    --teal: #0B6E4F;
+    --teal-light: #E3F4EE;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gray-2);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 54px;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--black);
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--gray-4);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--black); }
+
+  /* HERO */
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    padding: 5rem 2rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .hero-inner { width: 100%; }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gray-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin-bottom: 0.25rem;
+  }
+  .hero-name span {
+    font-weight: 600;
+  }
+  .hero-role {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 300;
+    color: var(--gray-4);
+    margin-bottom: 2rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: var(--gray-5);
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2.5rem;
+  }
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+  }
+  .pill-blue { background: var(--accent-light); color: var(--accent); }
+  .pill-teal { background: var(--teal-light); color: var(--teal); }
+  .pill-gray { background: var(--gray-1); color: var(--gray-5); }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: all 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary { background: var(--black); color: var(--white); }
+  .btn-primary:hover { background: var(--gray-5); }
+  .btn-outline { background: transparent; color: var(--black); border: 1px solid var(--gray-2); }
+  .btn-outline:hover { border-color: var(--gray-3); background: var(--gray-1); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; border-top: 1px solid var(--gray-2); }
+  .container { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gray-3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    border-top: 1px solid var(--gray-2);
+    background: var(--gray-1);
+    padding: 1.5rem 2rem;
+  }
+  .stats-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--black);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--gray-4); }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--gray-2);
+  }
+  .exp-item:first-child { padding-top: 0; }
+  .exp-meta { padding-top: 2px; }
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gray-3);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .exp-company { font-size: 12px; color: var(--gray-4); }
+  .exp-title { font-size: 15px; font-weight: 500; color: var(--black); margin-bottom: 8px; }
+  .exp-desc { font-size: 14px; color: var(--gray-5); line-height: 1.7; margin-bottom: 10px; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    background: var(--gray-1);
+    color: var(--gray-4);
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* RESEARCH */
+  .research-card {
+    border: 1px solid var(--gray-2);
+    border-radius: 10px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .research-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+  }
+  .research-status {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 10px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 100px;
+    letter-spacing: 0.06em;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+  .research-title { font-size: 17px; font-weight: 500; color: var(--black); margin-bottom: 0.75rem; line-height: 1.4; }
+  .research-venue {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gray-3);
+    margin-bottom: 1rem;
+  }
+  .research-desc { font-size: 14px; color: var(--gray-5); line-height: 1.75; margin-bottom: 1.25rem; }
+  .research-specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--gray-2);
+  }
+  .spec {
+    background: var(--gray-1);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .spec-key { font-size: 10px; color: var(--gray-3); font-family: var(--mono); letter-spacing: 0.06em; margin-bottom: 3px; }
+  .spec-val { font-size: 13px; color: var(--black); font-weight: 500; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-group { }
+  .skill-group-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gray-4);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gray-2);
+  }
+  .skill-items { display: flex; flex-direction: column; gap: 6px; }
+  .skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--black);
+  }
+  .skill-bar-wrap {
+    width: 80px;
+    height: 3px;
+    background: var(--gray-2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-bar {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  /* CCNA PROGRESS */
+  .ccna-track {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 2rem;
+  }
+  .ccna-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+  .ccna-step:last-child { padding-bottom: 0; }
+  .ccna-dot-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 20px;
+  }
+  .ccna-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--gray-2);
+    background: var(--white);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .ccna-dot.done { background: var(--teal); border-color: var(--teal); }
+  .ccna-dot.pending { background: var(--white); border-color: var(--gray-3); border-style: dashed; }
+  .ccna-line {
+    width: 1px;
+    flex: 1;
+    background: var(--gray-2);
+    margin-top: 4px;
+    min-height: 24px;
+  }
+  .ccna-content { padding-top: 0; }
+  .ccna-course { font-size: 14px; font-weight: 500; color: var(--black); }
+  .ccna-sub { font-size: 12px; color: var(--gray-4); margin-top: 2px; font-family: var(--mono); }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--gray-2);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--black);
+    transition: all 0.15s;
+  }
+  .contact-link:hover { border-color: var(--gray-3); background: var(--gray-1); }
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .ci-blue { background: var(--accent-light); color: var(--accent); }
+  .ci-teal { background: var(--teal-light); color: var(--teal); }
+  .ci-gray { background: var(--gray-1); color: var(--gray-5); }
+  .contact-info { }
+  .contact-label { font-size: 11px; color: var(--gray-3); font-family: var(--mono); letter-spacing: 0.06em; margin-bottom: 2px; }
+  .contact-val { font-size: 13px; font-weight: 500; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--gray-2);
+    padding: 2rem;
+    text-align: center;
+  }
+  .footer-inner { max-width: 900px; margin: 0 auto; }
+  footer p { font-size: 12px; color: var(--gray-3); font-family: var(--mono); }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1.25rem; }
+    .hero { padding: 4rem 1rem 3rem; min-height: auto; }
+    section { padding: 3.5rem 1rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">fida.dev</span>
+  <ul class="nav-links">
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#research">research</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="hero-tag">Final year · B.Tech CSE · JECC KTU · Kerala</p>
+      <h1 class="hero-name">Fida <span>Binth Iqbal</span></h1>
+      <p class="hero-role">QA Tester &amp; Networking Engineer in the making</p>
+      <p class="hero-desc">
+        Final-year computer science undergraduate with hands-on QA testing experience — 300+ test cases, API testing with Postman — and a completed CCNA curriculum. Also part of a research team working on wireless security systems for UAV networks, with an IEEE manuscript on the way.
+      </p>
+      <div class="hero-pills">
+        <span class="pill pill-teal">QA testing</span>
+        <span class="pill pill-teal">Postman · API testing</span>
+        <span class="pill pill-blue">CCNA — 3 courses complete</span>
+        <span class="pill pill-blue">Cisco Packet Tracer</span>
+        <span class="pill pill-gray">MATLAB · Python</span>
+        <span class="pill pill-gray">CGPA 9.14 / 10</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="mailto:fida.cs23@jecc.ac.in" class="btn btn-primary">Get in touch</a>
+        <a href="https://linkedin.com/in/fida-binth-iqbal-21879024a" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+        <a href="https://github.com/FidaBinthIqbal" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat"><div class="stat-num">300+</div><div class="stat-label">test cases written</div></div>
+      <div class="stat"><div class="stat-num">9.14</div><div class="stat-label">CGPA out of 10</div></div>
+      <div class="stat"><div class="stat-num">3/3</div><div class="stat-label">CCNA courses done</div></div>
+      <div class="stat"><div class="stat-num">1</div><div class="stat-label">IEEE paper in prep</div></div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <p class="section-label">Experience</p>
+      <div class="exp-list">
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">Jun 2025 — present</div>
+            <div class="exp-company">Docwo</div>
+          </div>
+          <div>
+            <div class="exp-title">QA Tester — Part-Time</div>
+            <div class="exp-desc">
+              Ongoing QA responsibilities on a live doctor booking platform following a successful internship. Testing features in production, filing defect reports, and maintaining test coverage as the product evolves.
+            </div>
+            <div class="exp-tags">
+              <span class="tag">Manual testing</span>
+              <span class="tag">Defect tracking</span>
+              <span class="tag">Regression testing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">May — Jun 2025</div>
+            <div class="exp-company">Docwo</div>
+          </div>
+          <div>
+            <div class="exp-title">QA Tester — Intern</div>
+            <div class="exp-desc">
+              Wrote and executed 300+ manual test cases for a doctor appointment booking app, covering functional, regression, and edge-case scenarios. Collaborated in a 2-person QA team to API-test an ambulance dispatch system — patient app, driver app, and admin dashboard — using Postman. Validated REST endpoints for booking flow, authentication, and status updates.
+            </div>
+            <div class="exp-tags">
+              <span class="tag">Manual testing</span>
+              <span class="tag">API testing</span>
+              <span class="tag">Postman</span>
+              <span class="tag">REST endpoints</span>
+              <span class="tag">Test case design</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">2024 — present</div>
+            <div class="exp-company">JECC, KTU</div>
+          </div>
+          <div>
+            <div class="exp-title">Undergraduate Researcher — UAV Communications</div>
+            <div class="exp-desc">
+              Part of a 4-member research team designing a hybrid beamforming system for physical-layer security in UAV-assisted satellite networks at 28 GHz mmWave. All simulations in MATLAB (500 Monte Carlo runs). IEEE manuscript under preparation for VTC / WCNC submission.
+            </div>
+            <div class="exp-tags">
+              <span class="tag">MATLAB</span>
+              <span class="tag">Beamforming</span>
+              <span class="tag">MIMO</span>
+              <span class="tag">mmWave</span>
+              <span class="tag">Physical-layer security</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">2024</div>
+            <div class="exp-company">KGISL MicroCollege</div>
+          </div>
+          <div>
+            <div class="exp-title">Front-End Development Intern</div>
+            <div class="exp-desc">
+              Built web interfaces using HTML and CSS as part of a structured front-end development programme. Awarded course completion certificate.
+            </div>
+            <div class="exp-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">2024</div>
+            <div class="exp-company">G7 Technologies</div>
+          </div>
+          <div>
+            <div class="exp-title">Web Developer Trainee</div>
+            <div class="exp-desc">Selected on technical merit for a web development training programme.</div>
+            <div class="exp-tags">
+              <span class="tag">Selected candidate</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="container">
+      <p class="section-label">Research</p>
+      <div class="research-card">
+        <div class="research-status">IEEE · manuscript in preparation</div>
+        <h2 class="research-title">K-Factor-Based Artificial Noise Power Allocation for UAV Communications in Cognitive Satellite-Aerial Networks</h2>
+        <div class="research-venue">JECC, KTU · 4-member team · VTC / WCNC target</div>
+        <p class="research-desc">
+          Studies optimal power split between data precoding and artificial noise injection for physical-layer security in UAV-assisted cognitive satellite networks. Key finding: the optimal AN power fraction η* increases monotonically with the legitimate receiver's K-factor and decreases with the eavesdropper's — a novel K-factor-adaptive policy result demonstrated numerically across 500 Monte Carlo realizations.
+        </p>
+        <div class="research-specs">
+          <div class="spec"><div class="spec-key">frequency</div><div class="spec-val">28 GHz mmWave</div></div>
+          <div class="spec"><div class="spec-key">antennas</div><div class="spec-val">64-Tx · 16-Rx · 8-Eve</div></div>
+          <div class="spec"><div class="spec-key">simulation</div><div class="spec-val">MATLAB · 500 MC runs</div></div>
+          <div class="spec"><div class="spec-key">beamforming</div><div class="spec-val">Hybrid analog-digital</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-label">Skills</p>
+      <div class="skills-grid">
+
+        <div class="skill-group">
+          <div class="skill-group-name">QA &amp; Testing</div>
+          <div class="skill-items">
+            <div class="skill-item"><span>Manual testing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+            <div class="skill-item"><span>API testing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+            <div class="skill-item"><span>Postman</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+            <div class="skill-item"><span>Test case design</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">Networking</div>
+          <div class="skill-items">
+            <div class="skill-item"><span>TCP/IP · VLANs · OSPF</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%; background: var(--teal)"></div></div></div>
+            <div class="skill-item"><span>Switching &amp; routing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%; background: var(--teal)"></div></div></div>
+            <div class="skill-item"><span>Cisco Packet Tracer</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%; background: var(--teal)"></div></div></div>
+            <div class="skill-item"><span>Network security basics</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%; background: var(--teal)"></div></div></div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">Research &amp; Simulation</div>
+          <div class="skill-items">
+            <div class="skill-item"><span>MATLAB</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%; background: var(--gray-5)"></div></div></div>
+            <div class="skill-item"><span>Python (NumPy, SciPy)</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:65%; background: var(--gray-5)"></div></div></div>
+            <div class="skill-item"><span>Wireless / MIMO systems</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%; background: var(--gray-5)"></div></div></div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">General</div>
+          <div class="skill-items">
+            <div class="skill-item"><span>HTML &amp; CSS</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%; background: var(--gray-5)"></div></div></div>
+            <div class="skill-item"><span>Git / GitHub</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:65%; background: var(--gray-5)"></div></div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CCNA TRACK -->
+      <div style="margin-top: 3.5rem;">
+        <div style="font-size: 11px; font-weight: 600; color: var(--gray-4); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem; padding-bottom: 8px; border-bottom: 1px solid var(--gray-2);">CCNA progression</div>
+        <div class="ccna-track">
+          <div class="ccna-step">
+            <div class="ccna-dot-wrap">
+              <div class="ccna-dot done"></div>
+              <div class="ccna-line"></div>
+            </div>
+            <div class="ccna-content">
+              <div class="ccna-course">Introduction to Networks</div>
+              <div class="ccna-sub">Cisco NetAcademy · completed</div>
+            </div>
+          </div>
+          <div class="ccna-step">
+            <div class="ccna-dot-wrap">
+              <div class="ccna-dot done"></div>
+              <div class="ccna-line"></div>
+            </div>
+            <div class="ccna-content">
+              <div class="ccna-course">Switching, Routing &amp; Wireless Essentials</div>
+              <div class="ccna-sub">Cisco NetAcademy · completed</div>
+            </div>
+          </div>
+          <div class="ccna-step">
+            <div class="ccna-dot-wrap">
+              <div class="ccna-dot done"></div>
+              <div class="ccna-line"></div>
+            </div>
+            <div class="ccna-content">
+              <div class="ccna-course">Enterprise Networking, Security &amp; Automation</div>
+              <div class="ccna-sub">Cisco NetAcademy · completed</div>
+            </div>
+          </div>
+          <div class="ccna-step">
+            <div class="ccna-dot-wrap">
+              <div class="ccna-dot pending"></div>
+            </div>
+            <div class="ccna-content">
+              <div class="ccna-course" style="color: var(--gray-4);">Pearson VUE — CCNA 200-301 exam</div>
+              <div class="ccna-sub">upcoming</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label">Contact</p>
+      <p style="font-size: 15px; color: var(--gray-5); margin-bottom: 2rem; max-width: 480px; line-height: 1.7;">Open to QA roles, networking positions, research internships, and graduate school opportunities — including funded MS/PhD programmes.</p>
+      <div class="contact-grid">
+        <a href="mailto:fida.cs23@jecc.ac.in" class="contact-link">
+          <div class="contact-icon ci-blue">✉</div>
+          <div class="contact-info">
+            <div class="contact-label">Email</div>
+            <div class="contact-val">fida.cs23@jecc.ac.in</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/fida-binth-iqbal-21879024a" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-icon ci-blue">in</div>
+          <div class="contact-info">
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-val">fida-binth-iqbal</div>
+          </div>
+        </a>
+        <a href="https://github.com/FidaBinthIqbal" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-icon ci-gray">⌥</div>
+          <div class="contact-info">
+            <div class="contact-label">GitHub</div>
+            <div class="contact-val">FidaBinthIqbal</div>
+          </div>
+        </a>
+        <a href="tel:+919947175458" class="contact-link">
+          <div class="contact-icon ci-teal">☏</div>
+          <div class="contact-info">
+            <div class="contact-label">Phone</div>
+            <div class="contact-val">+91 99471 75458</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>Fida Binth Iqbal · Kerala, India · fida.cs23@jecc.ac.in</p>
+  </div>
+</footer>
+
+</body>
+</html>
